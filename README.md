@@ -1,0 +1,64 @@
+# Performer Drums for the disting NT
+
+A drum machine, an 8-voice sampler and an effects chain in one plug-in for the
+[Expert Sleepers disting NT](https://www.expert-sleepers.co.uk/distingNT.html), with its own
+screen: select with the encoders, play with the pots.
+
+**[Download the latest release](../../releases/latest)** · **[Quick reference](QUICK-REFERENCE.md)**
+
+## What it does
+
+- **Drums:** eight voices (BD, SNR, CHH, OHH, CLP, P1, P2, CYM) from kit folders on the NT's
+  card, each with Pitch, Decay, Tilt EQ, Drive, Pan, Level, choke groups and an FX send. A
+  dbx 160X-style compressor and shelving EQ on the mix. Switch kits from the screen or by MIDI
+  program change.
+- **Sampler:** eight voices of any WAV file on the card, played chromatically from a root note,
+  with key ranges for splits and layers, one shot or with an attack/release envelope.
+- **FX:** a drive with four curves, a Dattorro plate reverb, a stereo delay that can follow MIDI
+  clock, and a tape stage with wow, glue compression and saturation. The NT's inputs 11+12 can
+  feed it too.
+- **Playing it:** MIDI (drums on channel 10 with General MIDI notes, sampler on channel 9), or
+  gates on inputs 1–8 with an accent input. Any slot can listen to any input, and several slots
+  can share one.
+- **Outputs:** drums on 1+2, single drum voices on 3 or 4, sampler on 5+6, FX on 7+8 (the NT's
+  rear header). Every input and output can be moved to any bus.
+
+It plays well with anything that sends MIDI or gates. It was made alongside
+[Conducting Performer](https://github.com/Radio32/Conducting-Performer-docs), a fork of the
+Performer sequencer firmware, whose drum tracks match its voices, notes and kit numbers.
+
+## Installing
+
+1. Download `PerformerDrums.o` from the [latest release](../../releases/latest).
+2. Copy it to `programs/plug-ins/` on the disting NT's SD card.
+3. Copy kit folders into `samples/` (see below).
+4. Power the NT on, and add **Performer Drums** from the algorithm menu. If it shows one
+   parameter at a time, button 2 switches to the plug-in's own screen.
+
+Tested on firmware 1.19. The [quick reference](QUICK-REFERENCE.md) has every control, bank and
+parameter.
+
+## Kits
+
+Kits are not included. A kit is a folder named `NNN-Name` (for example `012-Sampling`) in
+`samples/`, with up to eight WAV files. Files are given to voices by name: `KICK` or `BD`,
+`SNARE` or `SD`, `CLAP` or `CP`, `HH` or `CH`, `OH`, `TOM` or `RIM`, `COW` or `SHAKER`, `CRASH` or
+`RIDE`. Other files fill the free voices in alphabetical order. The
+[Library Manager](https://radio32.github.io/Performer-Library-manager/) makes kit folders from
+your own sounds in the browser.
+
+## Versions
+
+Each [release](../../releases) lists what changed. The version also shows in the plug-in's
+description on the NT.
+
+## Licence and credits
+
+MIT licence, © 2026 Kolbjørn Lyslo (Radio32). See [LICENSE](LICENSE).
+
+The reverb follows Jon Dattorro's "Effect Design Part 1" (JAES 1997), with
+[el-visio/dattorro-verb](https://github.com/el-visio/dattorro-verb) as a cross-check. The delay
+is in the spirit of [yonie/wetdelay](https://github.com/yonie/wetdelay). The compressor, drive and
+tilt EQ are modelled on the dbx 160X, the Empirical Labs EL8 Distressor and the Tonelux Tilt; those
+names belong to their owners. Built with the
+[disting NT API](https://github.com/expertsleepersltd/distingNT_API) by Expert Sleepers.
