@@ -8,7 +8,9 @@ the [Expert Sleepers disting NT](https://www.expert-sleepers.co.uk/distingNT.htm
 screen: select with the encoders, play with the pots.
 
 **[Download the beta (0.9.0-beta.2)](../../releases/tag/v0.9.0-beta.2)** ·
-**[Quick reference](QUICK-REFERENCE.md)** · [All releases](../../releases)
+**[Quick reference](QUICK-REFERENCE.md)** · [All releases](../../releases) ·
+**[Try it in the browser](https://radio32.github.io/Performer-Drums-NT/sim/)** (D-9000, and the
+coming S-9000 sampler: the plug-ins' own code, with made-up sounds; Web MIDI in Chrome and Edge)
 
 ## What it does
 
