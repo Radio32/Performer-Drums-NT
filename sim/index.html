@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>D-9000 / S-9000 simulator</title>
+<meta name="description" content="The D-9000 and S-9000 disting NT plug-ins, running in the browser.">
+<style>
+:root {
+	--bg: #16171a;
+	--panel: #2a2b30;
+	--panel-edge: #3a3b42;
+	--ink: #d8dae0;
+	--dim: #8b8e98;
+	--faint: #5d606a;
+	--accent: #9fd8ff;
+	--knob: #44464e;
+	--knob-edge: #8a8c96;
+	--screen: #050607;
+	--ok: #8fe0a0;
+	--warn: #ffcf7a;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+a { color: var(--accent); }
+main { max-width: 1120px; margin: 0 auto; padding: 16px; }
+header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 16px; margin-bottom: 12px; }
+header h1 { font-size: 20px; margin: 0; letter-spacing: 0.02em; }
+header .note { color: var(--warn); font-size: 13px; }
+nav.tabs { display: flex; gap: 6px; margin-left: auto; }
+nav.tabs a { padding: 6px 14px; border-radius: 6px; border: 1px solid var(--panel-edge); color: var(--dim); text-decoration: none; font-weight: 600; }
+nav.tabs a.on { background: var(--panel); color: var(--ink); border-color: var(--knob-edge); }
+
+.module { background: linear-gradient(180deg, #303138, var(--panel)); border: 1px solid var(--panel-edge); border-radius: 14px; padding: 20px; position: relative; }
+.screen { background: var(--screen); border-radius: 6px; padding: 10px; border: 1px solid #000; box-shadow: inset 0 0 0 2px #111; }
+.screen canvas { display: block; width: 100%; height: auto; image-rendering: pixelated; }
+.controls { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-top: 18px; text-align: center; }
+.lower { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 12px; margin-top: 14px; }
+.label { color: var(--dim); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; margin-top: 6px; user-select: none; }
+
+.knob { width: 84px; height: 84px; border-radius: 50%; margin: 0 auto; background: radial-gradient(circle at 40% 35%, #5a5c66, var(--knob)); border: 2px solid var(--knob-edge); position: relative; cursor: ns-resize; touch-action: none; }
+.knob.enc { width: 96px; height: 96px; cursor: ew-resize; background: repeating-conic-gradient(#4a4c55 0 6deg, #3c3e46 6deg 12deg); }
+.knob.enc::after { content: ""; position: absolute; inset: 22px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #60626c, #3e4048); border: 1px solid #777a84; }
+.knob .mark { position: absolute; left: 50%; top: 50%; width: 3px; height: 38px; margin-left: -1.5px; background: #eef2ff; border-radius: 2px; transform-origin: 50% 0; }
+.knob.pushed { filter: brightness(1.35); }
+
+.buttons { display: grid; grid-template-columns: repeat(4, minmax(60px, 92px)); gap: 12px; justify-content: center; }
+.btn { height: 44px; border-radius: 8px; border: 1px solid var(--knob-edge); background: #3e4048; color: var(--ink); font-weight: 600; cursor: pointer; touch-action: none; user-select: none; }
+.btn.on { background: #6a6d78; }
+
+.meters { display: flex; gap: 6px; justify-content: center; margin-top: 16px; }
+.meter { width: 18px; height: 44px; background: #1c1d21; border-radius: 3px; position: relative; overflow: hidden; }
+.meter i { position: absolute; left: 0; right: 0; bottom: 0; background: var(--ok); }
+.meter.muted i { background: #4c6a52; }
+.meter b { position: absolute; bottom: -18px; width: 100%; text-align: center; font-size: 11px; color: var(--dim); font-weight: 400; }
+.meters-wrap { padding-bottom: 18px; }
+
+.side { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-top: 16px; }
+.card { background: #1f2024; border: 1px solid var(--panel-edge); border-radius: 10px; padding: 12px 14px; }
+.card h2 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--dim); margin: 0 0 8px; }
+.card p { margin: 6px 0; color: var(--ink); }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 6px 0; }
+select, button.small, label.small { background: #2c2d33; color: var(--ink); border: 1px solid var(--panel-edge); border-radius: 6px; padding: 5px 9px; font: inherit; cursor: pointer; }
+kbd { background: #2c2d33; border: 1px solid #44464e; border-bottom-width: 2px; border-radius: 4px; padding: 0 5px; font: 12px ui-monospace, Menlo, monospace; }
+table.keys { border-collapse: collapse; width: 100%; font-size: 13px; }
+table.keys td { padding: 3px 4px; vertical-align: top; border-top: 1px solid #2c2d33; }
+table.keys td:first-child { color: var(--dim); white-space: nowrap; }
+.status { color: var(--dim); font-size: 13px; }
+
+#power { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(10, 10, 12, 0.82); border-radius: 14px; z-index: 2; }
+#power button { font: 600 18px system-ui, sans-serif; padding: 14px 28px; border-radius: 10px; border: 1px solid var(--knob-edge); background: #3e4048; color: var(--ink); cursor: pointer; }
+#power p { color: var(--dim); text-align: center; }
+
+@media (max-width: 720px) {
+	.knob { width: 64px; height: 64px; }
+	.knob .mark { height: 28px; }
+	.knob.enc { width: 72px; height: 72px; }
+	.knob.enc::after { inset: 16px; }
+	.lower { grid-template-columns: 1fr 1fr; }
+	.lower .buttons { grid-column: 1 / -1; grid-row: 2; }
+}
+</style>
+</head>
+<body>
+<main>
+	<header>
+		<h1 id="title">Simulator</h1>
+		<span class="note">Preview for invited testers. Please don't share it yet.</span>
+		<nav class="tabs"><a href="?p=s9000" id="tab-s9000">S-9000</a><a href="?p=d9000" id="tab-d9000">D-9000</a></nav>
+	</header>
+
+	<section class="module">
+		<div id="power"><div><button id="powerBtn">Power on</button><p id="loadingNote">Loading…</p></div></div>
+		<div class="screen"><canvas id="screen" width="1024" height="256" aria-label="The plug-in's screen"></canvas></div>
+		<div class="controls">
+			<div><div class="knob" data-pot="0"><span class="mark"></span></div><div class="label">Pot L</div></div>
+			<div><div class="knob" data-pot="1"><span class="mark"></span></div><div class="label">Pot C</div></div>
+			<div><div class="knob" data-pot="2"><span class="mark"></span></div><div class="label">Pot R</div></div>
+		</div>
+		<div class="lower">
+			<div><div class="knob enc" data-enc="0"></div><div class="label">Encoder L</div></div>
+			<div class="buttons">
+				<button class="btn" data-btn="1">1</button>
+				<button class="btn" data-btn="2" title="The parameter list">2</button>
+				<button class="btn" data-btn="3" title="D-9000: play / stop">3</button>
+				<button class="btn" data-btn="4" title="Shift">4</button>
+			</div>
+			<div><div class="knob enc" data-enc="1"></div><div class="label">Encoder R</div></div>
+		</div>
+		<div class="meters-wrap"><div class="meters" id="meters"></div></div>
+	</section>
+
+	<div class="side">
+		<div class="card">
+			<h2>Sound and MIDI</h2>
+			<div class="row">Hear
+				<select id="monitor"><option value="0">every output</option><option value="1">outputs 1+2</option><option value="2">outputs 3+4</option><option value="3">outputs 5+6</option><option value="4">outputs 7+8</option></select>
+			</div>
+			<div class="row">Keyboard plays on MIDI channel <select id="channel"></select></div>
+			<p class="status" id="midiStatus">MIDI: not connected yet.</p>
+			<div class="row"><label class="small"><input type="checkbox" id="clock"> A 4 PPQN clock on input 12</label> <select id="bpm"></select></div>
+		</div>
+		<div class="card">
+			<h2>Your sounds</h2>
+			<p>Load a folder of WAV files. It joins the card as a sample folder (a kit, for D-9000: <kbd>NNN-Name</kbd>). A <kbd>DRUMS.LIB</kbd> in it becomes the pattern library. Nothing leaves your browser.</p>
+			<div class="row"><label class="small">Load a folder…<input type="file" id="folder" webkitdirectory multiple hidden></label>
+				<button class="small" id="reset">Start over</button></div>
+			<p class="status" id="cardStatus"></p>
+		</div>
+		<div class="card">
+			<h2>Keys</h2>
+			<table class="keys">
+				<tr><td>Encoder L</td><td><kbd>←</kbd> <kbd>→</kbd>, push <kbd>Return</kbd></td></tr>
+				<tr><td>Encoder R</td><td><kbd>↑</kbd> <kbd>↓</kbd>, push <kbd>Tab</kbd></td></tr>
+				<tr><td>Shift (button 4)</td><td><kbd>Shift</kbd></td></tr>
+				<tr><td>Button 3</td><td><kbd>Space</kbd></td></tr>
+				<tr><td>Notes</td><td><kbd>A</kbd> <kbd>W</kbd> <kbd>S</kbd> … <kbd>K</kbd>, octave <kbd>Z</kbd> <kbd>X</kbd>, velocity <kbd>C</kbd> <kbd>V</kbd></td></tr>
+				<tr><td>Gates, inputs 1–8</td><td><kbd>1</kbd>–<kbd>8</kbd>, held</td></tr>
+				<tr><td>Pots</td><td>drag up and down or scroll; double-click pushes</td></tr>
+				<tr><td>Encoders</td><td>drag sideways or scroll; click pushes</td></tr>
+			</table>
+			<p class="status" id="keyStatus"></p>
+		</div>
+	</div>
+	<p class="status">The plug-ins' own code, compiled for the browser, on a stand-in for the disting NT's firmware. The fonts are close to the NT's but not the same, and the CPU meter measures your computer. The sounds here are made for this page. <a href="https://github.com/Radio32/Performer-Drums-NT">D-9000 on GitHub</a></p>
+</main>
+<script src="sim.js"></script>
+</body>
+</html>
