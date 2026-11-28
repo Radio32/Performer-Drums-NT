@@ -1,6 +1,6 @@
 # D-9000: quick reference
 
-Version 0.9.0-beta.1. A drum machine with a pattern player, an 8-voice sampler and an FX chain in
+Version 0.9.0-beta.2. A drum machine with a pattern player, an 8-voice sampler and an FX chain in
 one disting NT algorithm.
 
 > **BETA, for invited testers only. Please don't share it yet.** Tell us what you find on the
@@ -73,7 +73,7 @@ Pots | with Shift. Encoder R or encoder L's push moves between the banks of a sl
 | Slot | Bank | Pots | With Shift |
 |---|---|---|---|
 | KIT | | encoder R changes the kit | |
-| PATTERN | PATTERNS | Pattern (slot P1–P16), Tempo, Swing | Run in |
+| PATTERN | PATTERNS | Pattern (slot P1–P64), Tempo, Swing | Run in |
 | | CHAIN | Follow | |
 | MASTER | MAIN | Out, Low (shelf), High (shelf) | Comp mix, Low freq, High freq |
 | | COMP | Comp (threshold, clockwise to OFF), Ratio, Attack | Gain, Knee, Auto (make-up) |
@@ -140,7 +140,7 @@ voices): without accent a hit plays at Velocity (default 90); at or above the Ac
 
 ## The pattern player
 
-Plays drum patterns: 16 **pattern slots** of D-9000's own, and a **chain** that plays them in an
+Plays drum patterns: 64 **pattern slots** of D-9000's own, and a **chain** that plays them in an
 order, for so many bars each, like the Conducting Performer's DRUM CHAIN. The slots are filled
 from a `DRUMS.LIB` file (the Conducting Performer's pattern library, made and edited with the
 [Library Manager](https://radio32.github.io/Performer-Library-manager/)) at
@@ -149,13 +149,14 @@ from a `DRUMS.LIB` file (the Conducting Performer's pattern library, made and ed
 
 **PATTERN** on DRUMS, the second stop of encoder L (KIT, PATTERN, MASTER, the drums): "PATTERN"
 on the left, what plays above it, and two tabs on the right, **PATTERNS** and **CHAIN**, picked with
-**encoder R** like MASTER's. The pots are the tab's: on PATTERNS, Pattern (the slot, P1–P16; it
+**encoder R** like MASTER's. The pots are the tab's: on PATTERNS, Pattern (the slot, P1–P64; it
 plays when the playing one ends), Tempo (`PATTERN`: the pattern's own BPM, or 40–300), Swing
 (`PATTERN`: its own, or 50–75 %) | Run in; on CHAIN, Follow. Play and stop: the PLAY button.
 **Push encoder R: into the tab's page**:
 
-**PATTERNS** (what's in the 16 slots): the slots in a row, each with its library number under it
-(numbered from 000, as on the Performer and in the Library Manager).
+**PATTERNS** (what's in the 64 slots): 16 slots at a time (1–16, 17–32, 33–48, 49–64, following the
+selected one), each with its library number under it (numbered from 000, as on the Performer and in
+the Library Manager).
 - **Encoder L** selects a slot, and cues it: it plays when the playing pattern ends.
 - **Pot L, LIBRARY:** the slot's library pattern; turn to put another in (while it plays, from the
   next bar). **Pot C, STYLE:** jumps to the first pattern of each style in the library.
@@ -186,8 +187,8 @@ line shows the tempo (or MIDI CLK) and what's playing (`> P3`, `> 2/5` in the ch
 - **Swing** works as on the Performer: every second 1/16 is late, up to 75 % of the pair.
 - **Hits** play like MIDI ones: an accented step at velocity 127, the others at Velocity (MIDI
   bank). Only the drum voices the algorithm has (Drum voices) play.
-- **Presets** keep the 16 slots and the chain in full: they don't need the library to play.
-- **The first time** a library is found, it fills the empty slots with its first 16 patterns.
+- **Presets** keep the 64 slots and the chain (up to 64 entries) in full: they don't need the library to play.
+- **The first time** a library is found, it fills P1–P16 with its first 16 patterns; P17–P64 start empty.
 - **The file** is read when the card is found and when you go into the PLAY section. Version 6
   only, up to 64 KB (about 400 patterns). The NT only reads it, never writes.
 - **If it isn't there**, PATTERN says so: `NOT FOUND`, `ISN'T VERSION 6`, `IS OVER 64 KB`,
