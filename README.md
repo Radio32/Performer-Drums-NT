@@ -7,7 +7,7 @@ A drum machine with a pattern player, an 8-voice sampler and an effects chain in
 the [Expert Sleepers disting NT](https://www.expert-sleepers.co.uk/distingNT.html), with its own
 screen: select with the encoders, play with the pots.
 
-**[Download the beta (0.9.0-beta.1)](../../releases/tag/v0.9.0-beta.1)** ·
+**[Download the beta (0.9.0-beta.2)](../../releases/tag/v0.9.0-beta.2)** ·
 **[Quick reference](QUICK-REFERENCE.md)** · [All releases](../../releases)
 
 ## What it does
@@ -16,7 +16,7 @@ screen: select with the encoders, play with the pots.
   card, each with Pitch, Decay, Tilt EQ, Drive, Pan, Level, choke groups and an FX send. A
   dbx 160X-style compressor and shelving EQ on the mix. Switch kits from the screen or by MIDI
   program change.
-- **Patterns:** 16 pattern slots filled from a pattern library (`DRUMS.LIB`, edited with the
+- **Patterns:** 64 pattern slots filled from a pattern library (`DRUMS.LIB`, edited with the
   [Library Manager](https://radio32.github.io/Performer-Library-manager/)), and a chain that plays
   them as a song. Runs from a clock on input 12, MIDI clock, or its own tempo; a PLAY button
   starts and stops it.
@@ -38,7 +38,7 @@ Performer sequencer firmware, whose drum tracks match its voices, notes, kits an
 
 1. **Firmware:** the pattern player needs disting NT firmware **1.20** (a beta when this was
    written). On older firmware the plug-in won't load.
-2. Download `D9000.o` from the [beta release](../../releases/tag/v0.9.0-beta.1) and copy it to
+2. Download `D9000.o` from the [beta release](../../releases/tag/v0.9.0-beta.2) and copy it to
    `programs/plug-ins/` on the disting NT's SD card.
 3. Copy kit folders into `samples/`, and a pattern library to `samples/DrumkitLib/DRUMS.LIB` (see
    below).
